@@ -1,0 +1,202 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="src\sniffer\gui\CapturePacketWnd.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\filter\comparers.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\Config.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\gui\FavoritePacketWnd.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\filter\FilterGroup.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\filter\FilterManager.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\filter\FilterSelector.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\gui\FilterWnd.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\Language.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\gui\LoggerWnd.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\main.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\packet\Packet.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\packet\PacketDumper.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\gui\PacketFlag.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\packet\PacketManager.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\gui\PacketModifyWnd.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\gui\PacketView.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\gui\PacketWndBase.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="framework\pch.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\proto\ProtoMessage.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\gui\SettingsWnd.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\sniffer.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\gui\SnifferWnd.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\gui\util.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sniffer\gui\WebSocketClient.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\sniffer\gui\CapturePacketWnd.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\filter\comparers.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\Config.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\gui\FavoritePacketWnd.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\filter\FilterGroup.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\filter\FilterManager.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\filter\FilterSelector.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\gui\FilterWnd.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\filter\IFilter.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\filter\IFilterComparer.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\filter\IFilterContainer.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\gui\IWindow.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\Language.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\gui\LoggerWnd.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\packet\ModifyType.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\packet\NetIODirection.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\packet\Packet.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\packet\PacketDumper.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\gui\PacketFlag.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\packet\PacketManager.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\gui\PacketModifyWnd.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\gui\PacketView.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\gui\PacketWndBase.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="framework\pch.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\Profiler.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\proto\ProtoMessage.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\packet\RawPacketData.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\gui\SettingsWnd.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\sniffer.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\gui\SnifferWnd.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\gui\util.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sniffer\gui\WebSocketClient.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="res\resource.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="头文件">
+      <UniqueIdentifier>{2d87ebbe-d089-4b69-a76a-7233057fa570}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件">
+      <UniqueIdentifier>{bce4c9d4-c208-42a4-88db-bb6aa7ee912f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="资源文件">
+      <UniqueIdentifier>{505d5db3-13de-45e2-9261-f03f89e66346}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="res\Ruda-Bold.ttf">
+      <Filter>资源文件</Filter>
+    </Font>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="res\PacketSniffer.rc">
+      <Filter>资源文件</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>
