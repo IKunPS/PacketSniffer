@@ -82,6 +82,7 @@ namespace sniffer::gui
 
 		bool SFUpdate();
 		bool SFCheckItem(size_t index, int64_t seqID);
+		void ResetScrollFollowing();
 
 		static void InitTableColumns();
 		void DrawHeader();

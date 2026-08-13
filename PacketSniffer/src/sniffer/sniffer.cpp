@@ -19,9 +19,15 @@ namespace sniffer
 		config::Initialize("cfg.json");
 		config::SetupUpdate(&events::RenderEvent);
 
+		// These modes are mutually exclusive. Normalize an old or hand-edited
+		// configuration before packets start arriving.
+		auto& settings = Config::instance();
+		if (settings.f_PacketLevelFilter && settings.f_PassThroughMode)
+			settings.f_PassThroughMode = false;
+
 		// Initialize language system
 		auto& lang = Language::instance();
-		auto& langConfig = Config::instance().f_Language;
+		auto& langConfig = settings.f_Language;
 		if (!langConfig.value().empty())
 			lang.SetLanguage(langConfig.value());
 		else if (!lang.GetCurrentLanguage().empty())

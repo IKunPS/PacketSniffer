@@ -22,25 +22,28 @@ namespace sniffer::gui
 
 		if (ImGui::BeginGroupPanel(_L("Packet")))
 		{
-			ConfigWidget(config.f_PacketLevelFilter, _L("Filtering will be executed on the packet level,\nso packets will not be saved if they don't pass filter conditions."
-				"\nFiltered packets will not be passed to modify scripts.\nIt helps reduce memory consumption."));
+			bool packetLevelFilterChanged = ConfigWidget(_L("Packet level filter"), config.f_PacketLevelFilter,
+				_L("Filtering will be executed on the packet level,\nso packets will not be saved if they don't pass filter conditions."
+					"\nFiltered packets will not be passed to modify scripts.\nIt helps reduce memory consumption."));
+			if (packetLevelFilterChanged && config.f_PacketLevelFilter && config.f_PassThroughMode)
+				config.f_PassThroughMode = false;
 
 			if (config.f_PacketLevelFilter)
 				ImGui::BeginDisabled();
 
-			ConfigWidget(config.f_PassThroughMode, _L("If enabled, packets will pass filters but won't save.\nNot compatible with packet level filter."
+			ConfigWidget(_L("Pass-through mode"), config.f_PassThroughMode, _L("If enabled, packets will pass filters but won't save.\nNot compatible with packet level filter."
 				"\nModify scripts will also be ignored.\nUseful for filter script logging without eating too much memory."));
 
 			if (config.f_PacketLevelFilter)
 				ImGui::EndDisabled();
 
-			ConfigWidget(config.f_SavePacketsToFile, _L("Save received packets to packets.jsonl in the app directory."));
+			ConfigWidget(_L("Save packets to file"), config.f_SavePacketsToFile, _L("Save received packets to packets.jsonl in the app directory."));
 		}
 		ImGui::EndGroupPanel();
 
 		if (ImGui::BeginGroupPanel(_L("Display")))
 		{
-			ConfigWidget(config.f_ScrollFollowing, _L("Follow items when new data appears above the scroll region."));
+			ConfigWidget(_L("Scroll following"), config.f_ScrollFollowing, _L("Follow items when new data appears above the scroll region."));
 		}
 		ImGui::EndGroupPanel();
 

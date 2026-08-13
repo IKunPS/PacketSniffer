@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+#include <cstddef>
 #include <sniffer/filter/IFilterComparer.h>
 namespace sniffer::filter::comparer
 {
@@ -174,7 +176,7 @@ namespace sniffer::filter::comparer
 	{
 	public:
 		PacketID() : BaseComparer(), id(0) {}
-		PacketID(IFilterComparer::CompareType compareType, int id) : BaseComparer(compareType), id(id) {}
+		PacketID(IFilterComparer::CompareType compareType, int64_t id) : BaseComparer(compareType), id(id) {}
 
 		bool Execute(const packet::Packet& packet) final;
 
@@ -183,7 +185,7 @@ namespace sniffer::filter::comparer
 
 		std::vector<IFilterComparer::CompareType>& GetCompareTypes() final;
 
-		int id;
+		int64_t id;
 	private:
 
 		inline static std::vector<IFilterComparer::CompareType> s_CompareTypes =
@@ -222,7 +224,7 @@ namespace sniffer::filter::comparer
 	{
 	public:
 		PacketSize() : BaseComparer(), size(0) {}
-		PacketSize(IFilterComparer::CompareType compareType, int size) : BaseComparer(compareType), size(size) {}
+		PacketSize(IFilterComparer::CompareType compareType, size_t size) : BaseComparer(compareType), size(size) {}
 
 		bool Execute(const packet::Packet& packet) final;
 
@@ -231,7 +233,7 @@ namespace sniffer::filter::comparer
 
 		std::vector<IFilterComparer::CompareType>& GetCompareTypes() final;
 
-		int size;
+		size_t size;
 	private:
 
 		inline static std::vector<IFilterComparer::CompareType> s_CompareTypes =

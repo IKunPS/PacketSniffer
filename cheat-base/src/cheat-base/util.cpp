@@ -181,7 +181,7 @@ namespace util
 		return (isalnum(c) || (c == '+') || (c == '/'));
 	}
 
-	std::string base64_encode(BYTE const* buf, unsigned int bufLen) {
+	std::string base64_encode(BYTE const* buf, std::size_t bufLen) {
 		std::string ret;
 		int i = 0;
 		int j = 0;

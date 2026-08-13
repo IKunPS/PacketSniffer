@@ -19,10 +19,10 @@
 namespace sniffer::gui
 {
 	static size_t _memoryUsage = 0;
-	static int _memoryUsageDiff = 0;
+	static int64_t _memoryUsageDiff = 0;
 
 	static size_t _packetCount = 0;
-	static int _packetCountDiff = 0;
+	static int64_t _packetCountDiff = 0;
 
 	static WebSocketClient s_WSClient;
 
@@ -61,6 +61,10 @@ namespace sniffer::gui
 			packet::PacketManager::PushRawData(std::move(raw));
 		});
 
+		s_WSClient.SetStateCallback([](WSConnectionState state) {
+			packet::PacketManager::SetConnected(state == WSConnectionState::Connected);
+		});
+
 		Config::instance().f_SavePacketsToFile.FieldChangedEvent += LAMBDA_HANDLER([](bool& newValue) {
 			if (!newValue)
 				packet::PacketDumper::instance().Close();
@@ -81,7 +85,7 @@ namespace sniffer::gui
 		UPDATE_DELAY(500);
 
 		size_t newSize = packet::PacketManager::GetPacketCount();
-		_packetCountDiff = newSize - _packetCount;
+		_packetCountDiff = static_cast<int64_t>(newSize) - static_cast<int64_t>(_packetCount);
 		_packetCount = newSize;
 	}
 
@@ -95,7 +99,7 @@ namespace sniffer::gui
 
 		size_t newSize = counters.WorkingSetSize / static_cast<SIZE_T>(1024 * 1024);
 
-		_memoryUsageDiff = newSize - _memoryUsage;
+		_memoryUsageDiff = static_cast<int64_t>(newSize) - static_cast<int64_t>(_memoryUsage);
 		_memoryUsage = newSize;
 	}
 
@@ -145,7 +149,8 @@ namespace sniffer::gui
 		{
 			if (ImGui::BeginMenu(_L("Options")))
 			{
-				ImGui::MenuItem(_L("Fullscreen"), nullptr, config.f_Fullscreen.pointer());
+				if (ImGui::MenuItem(_L("Fullscreen"), nullptr, config.f_Fullscreen.pointer()))
+					config.f_Fullscreen.FireChanged();
 
 				// WebSocket connect/disconnect
 				WSConnectionState wsState = s_WSClient.GetState();

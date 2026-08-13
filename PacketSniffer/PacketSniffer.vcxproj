@@ -177,6 +177,7 @@
       <PreprocessorDefinitions> _CRT_SECURE_NO_WARNINGS; WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(ProjectDir)src\;$(ProjectDir)framework\;$(ProjectDir)vendor\ImGuiColorTextEdit\;$(SolutionDir)cheat-base\src\;$(SolutionDir)cheat-base\vendor\magic_enum\include\;$(SolutionDir)cheat-base\vendor\imgui\;$(SolutionDir)cheat-base\vendor\fmt\include\;$(SolutionDir)cheat-base\vendor\json\single_include\;$(SolutionDir)cheat-base\vendor\simpleIni\</AdditionalIncludeDirectories>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -198,6 +199,7 @@
       <PreprocessorDefinitions> _CRT_SECURE_NO_WARNINGS; WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(ProjectDir)src\;$(ProjectDir)framework\;$(ProjectDir)vendor\ImGuiColorTextEdit\;$(SolutionDir)cheat-base\src\;$(SolutionDir)cheat-base\vendor\magic_enum\include\;$(SolutionDir)cheat-base\vendor\imgui\;$(SolutionDir)cheat-base\vendor\fmt\include\;$(SolutionDir)cheat-base\vendor\json\single_include\;$(SolutionDir)cheat-base\vendor\simpleIni\</AdditionalIncludeDirectories>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -219,6 +221,7 @@
       <PreprocessorDefinitions> _CRT_SECURE_NO_WARNINGS; _DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(ProjectDir)src\;$(ProjectDir)framework\;$(ProjectDir)vendor\ImGuiColorTextEdit\;$(SolutionDir)cheat-base\src\;$(SolutionDir)cheat-base\vendor\magic_enum\include\;$(SolutionDir)cheat-base\vendor\imgui\;$(SolutionDir)cheat-base\vendor\fmt\include\;$(SolutionDir)cheat-base\vendor\json\single_include\;$(SolutionDir)cheat-base\vendor\simpleIni\</AdditionalIncludeDirectories>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -240,6 +243,7 @@
       <PreprocessorDefinitions> _CRT_SECURE_NO_WARNINGS; NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(ProjectDir)src\;$(ProjectDir)framework\;$(ProjectDir)vendor\ImGuiColorTextEdit\;$(SolutionDir)cheat-base\src\;$(SolutionDir)cheat-base\vendor\magic_enum\include\;$(SolutionDir)cheat-base\vendor\imgui\;$(SolutionDir)cheat-base\vendor\fmt\include\;$(SolutionDir)cheat-base\vendor\json\single_include\;$(SolutionDir)cheat-base\vendor\simpleIni\</AdditionalIncludeDirectories>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>

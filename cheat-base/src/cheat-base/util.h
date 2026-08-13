@@ -1,4 +1,6 @@
 #pragma once
+
+#include <cstddef>
 #include <string>
 #include <stdexcept>
 #include <memory>
@@ -40,7 +42,7 @@ namespace util
 	std::string to_hex_string(uint8_t* barray, int length);
 	bool IsLittleEndian();
 
-	std::string base64_encode(BYTE const* buf, unsigned int bufLen);
+	std::string base64_encode(BYTE const* buf, std::size_t bufLen);
 	std::vector<BYTE> base64_decode(std::string const&);
 
 	int64_t GetTimezoneBias();

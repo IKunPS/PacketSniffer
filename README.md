@@ -15,7 +15,7 @@ viewer and filtering on top of that stream.
 
 ## Features
 - Live packet view fed from `sniffer-tool` over WebSocket
-- Auto-reconnect and heartbeat to keep the connection alive
+- Auto-reconnect; optional application-level heartbeat for bidirectional servers
 - Filtering
 - Favorite packets
 - Optionally save received packets to `packets.jsonl` for offline inspection

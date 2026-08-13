@@ -5,6 +5,31 @@ namespace sniffer::packet
 {
 	static constexpr const char* kDumpFileName = "packets.jsonl";
 
+	static std::filesystem::path GetApplicationDirectory()
+	{
+		std::vector<wchar_t> buffer(260);
+		for (;;)
+		{
+			DWORD length = GetModuleFileNameW(nullptr, buffer.data(), static_cast<DWORD>(buffer.size()));
+			if (length == 0)
+				return {};
+
+			// A return value equal to the buffer size indicates that the path may
+			// have been truncated. Retry with a larger buffer before using it.
+			if (length < buffer.size() - 1)
+				return std::filesystem::path(std::wstring(buffer.data(), length)).parent_path();
+
+			buffer.resize(buffer.size() * 2);
+		}
+	}
+
+	static std::filesystem::path GetDumpPath()
+	{
+		auto applicationDirectory = GetApplicationDirectory();
+		return applicationDirectory.empty() ? std::filesystem::path(kDumpFileName)
+			: applicationDirectory / kDumpFileName;
+	}
+
 	PacketDumper& PacketDumper::instance()
 	{
 		static PacketDumper instance;
@@ -33,10 +58,11 @@ namespace sniffer::packet
 
 		if (!m_Open)
 		{
-			m_File.open(kDumpFileName, std::ios::out | std::ios::app);
+			auto dumpPath = GetDumpPath();
+			m_File.open(dumpPath, std::ios::out | std::ios::app);
 			if (!m_File.is_open())
 			{
-				LOG_ERROR("PacketDumper: failed to open %s", kDumpFileName);
+				LOG_ERROR("PacketDumper: failed to open %s", dumpPath.string().c_str());
 				return;
 			}
 			m_Open = true;

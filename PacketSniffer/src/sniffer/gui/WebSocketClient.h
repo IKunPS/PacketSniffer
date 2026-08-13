@@ -1,5 +1,8 @@
 #pragma once
 
+#include <cstddef>
+#include <cstdint>
+#include <condition_variable>
 #include <string>
 #include <functional>
 #include <thread>
@@ -36,8 +39,12 @@ namespace sniffer::gui
 		uint32_t maxReconnectAttempts = 5;
 		uint32_t connectTimeoutMs = 10000;
 		uint32_t receiveTimeoutMs = 30000;
-		bool enableHeartbeat = true;
+		// sniffer-tool is a one-way publisher and does not consume client messages.
+		// Enable this only when the server implements the app-level ping protocol.
+		bool enableHeartbeat = false;
 		uint32_t heartbeatIntervalMs = 15000;
+		// Prevent a peer from growing the fragment buffer without a bound.
+		size_t maxMessageSize = 8 * 1024 * 1024;
 	};
 
 	class WebSocketClient
@@ -66,7 +73,10 @@ namespace sniffer::gui
 		bool ConnectInternal();
 		void SetState(WSConnectionState state);
 		void CleanupConnection();
-		bool TryReconnect();
+		bool TryReconnect(bool force = false);
+		bool WaitForStop(uint32_t timeoutMs);
+		bool IsCurrentConnection(HINTERNET webSocket, uint64_t generation) const;
+		void JoinWorker(std::thread& worker);
 
 		HINTERNET m_Session = nullptr;
 		HINTERNET m_Connection = nullptr;
@@ -80,6 +90,9 @@ namespace sniffer::gui
 
 		std::mutex m_CallbackMutex;
 		std::mutex m_SendMutex;
+		mutable std::mutex m_ConnectionMutex;
+		std::mutex m_WakeMutex;
+		std::condition_variable m_WakeCondition;
 
 		PacketCallback m_PacketCallback;
 		StateCallback m_StateCallback;
@@ -90,5 +103,7 @@ namespace sniffer::gui
 
 		std::atomic<int64_t> m_LastReceiveMs{ 0 };
 		std::mutex m_ReconnectMutex;
+		uint64_t m_ConnectionGeneration = 0;
+		std::atomic<uint64_t> m_LifecycleToken{ 0 };
 	};
 }

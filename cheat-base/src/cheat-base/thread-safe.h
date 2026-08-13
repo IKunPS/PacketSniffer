@@ -3,6 +3,8 @@
 #include <mutex>
 #include <queue>
 #include <optional>
+#include <utility>
+#include <cstddef>
 
 template<typename T>
 class SafeQueue 
@@ -13,13 +15,13 @@ public:
     SafeQueue& operator=(const SafeQueue<T>&) = delete;
 
     SafeQueue(SafeQueue<T>&& other) {
-        std::lock_guard<std::mutex> lock(mutex_);
+        std::lock_guard<std::mutex> lock(other.mutex_);
         queue_ = std::move(other.queue_);
     }
 
     virtual ~SafeQueue() { }
 
-    unsigned long size() const {
+    std::size_t size() const {
         std::lock_guard<std::mutex> lock(mutex_);
         return queue_.size();
     }
@@ -30,7 +32,7 @@ public:
         if (queue_.empty()) {
             return {};
         }
-        T tmp = queue_.front();
+        std::optional<T> tmp(std::move(queue_.front()));
         queue_.pop();
         return tmp;
     }
@@ -38,6 +40,11 @@ public:
     void push(const T& item) {
         std::lock_guard<std::mutex> lock(mutex_);
         queue_.push(item);
+    }
+
+    void push(T&& item) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        queue_.push(std::move(item));
     }
 
 private:

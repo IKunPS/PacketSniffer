@@ -56,7 +56,7 @@ namespace sniffer::gui
 	PacketWndBase::PacketWndBase()
 		: m_Packets(), m_FilteredPackets(),
 		m_SortColumn(HeaderColumn_Time), m_SortDirection(ImGuiSortDirection_Descending),
-		m_SFNeedUpdate(false), m_SFLastScrollY(0.0f), m_SFItemIndex(-1), m_SFItemSeqID(-1)
+		m_SFNeedUpdate(true), m_SFLastScrollY(0.0f), m_SFItemIndex(static_cast<size_t>(-1)), m_SFItemSeqID(-1)
 	{ }
 
 	void PacketWndBase::Draw()
@@ -135,6 +135,8 @@ namespace sniffer::gui
 		m_PacketMap.erase(packet);
 		m_FilteredPackets.remove(view);
 		m_Packets.remove(*view);
+		if (packet->uid() == m_SFItemSeqID)
+			ResetScrollFollowing();
 	}
 
 	void PacketWndBase::Clear()
@@ -142,6 +144,7 @@ namespace sniffer::gui
 		m_PacketMap.clear();
 		m_FilteredPackets.clear();
 		m_Packets.clear();
+		ResetScrollFollowing();
 	}
 
 	void PacketWndBase::DrawContextMenu(const CMItemInfo& CMInfo)
@@ -219,7 +222,17 @@ namespace sniffer::gui
 		m_SFItemSeqID = seqID;
 		m_SFItemIndex = index;
 		m_SFIndexOdd = index & 1;
+		m_SFNeedUpdate = false;
 		return true;
+	}
+
+	void PacketWndBase::ResetScrollFollowing()
+	{
+		m_SFNeedUpdate = true;
+		m_SFLastScrollY = 0.0f;
+		m_SFItemIndex = static_cast<size_t>(-1);
+		m_SFItemSeqID = -1;
+		m_SFIndexOdd = false;
 	}
 
 	void PacketWndBase::InitTableColumns()
@@ -469,7 +482,7 @@ namespace sniffer::gui
 		float rowStartY = ImGui::GetCursorScreenPos().y;
 		float rowEndY = rowStartY + CALC_LINE_HEIGHT();
 
-		auto rowID = window->GetID(info.uid());
+		auto rowID = window->GetID(static_cast<ImGuiID>(info.uid()));
 		ImGui::PushID(rowID);
 
 		auto firstColumn = static_cast<HeaderColumn>(table->Columns[table->DisplayOrderToIndex[0]].UserID);
@@ -546,7 +559,7 @@ namespace sniffer::gui
 				auto columnType = static_cast<HeaderColumn>(userID);
 
 				auto columnHovered = ImGui::TableGetColumnFlags(column) & ImGuiTableColumnFlags_IsHovered;
-				rowHovered |= columnHovered;
+				rowHovered = rowHovered || columnHovered != 0;
 
 				if (columnHovered && rowClicked)
 				{
@@ -584,6 +597,7 @@ namespace sniffer::gui
 
 		m_SortColumn = sortColumn;
 		m_SortDirection = sortDirection;
+		ResetScrollFollowing();
 	}
 
 	bool PacketWndBase::IsPacketFiltered(const PacketView& info)
@@ -599,6 +613,7 @@ namespace sniffer::gui
 			if (IsPacketFiltered(info))
 				m_FilteredPackets.push_back(&info);
 		}
+		ResetScrollFollowing();
 	}
 
 	void RenderProtoNode(const ProtoNode& node, PacketView::ShowOptions options, bool defaultOpen);

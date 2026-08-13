@@ -288,7 +288,7 @@ LRESULT WINAPI WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 		key = GET_XBUTTON_WPARAM(wParam);
 		break;
 	case WM_KEYUP:
-		key = wParam;
+		key = static_cast<short>(wParam);
 		break;
 	default:
 		keyUpEvent = false;

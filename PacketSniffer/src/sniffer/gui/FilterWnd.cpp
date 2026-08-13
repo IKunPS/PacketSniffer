@@ -80,7 +80,7 @@ namespace sniffer::gui
 
 		ImGui::Spacing(); ImGui::SameLine();
 
-		if (ImGui::InputInt(_L("ID"), &comparer->id))
+		if (ImGui::InputScalar(_L("ID"), ImGuiDataType_S64, &comparer->id))
 			comparer->ChangedEvent(comparer); // Bad design! TO DO: Replace with getter/setter.
 
 		ImGui::PopID();
@@ -104,7 +104,7 @@ namespace sniffer::gui
 
 		ImGui::Spacing(); ImGui::SameLine();
 
-		if (ImGui::InputInt(_L("Size"), &comparer->size))
+		if (ImGui::InputScalar(_L("Size"), ImGuiDataType_U64, &comparer->size))
 			comparer->ChangedEvent(comparer); // Bad design! TO DO: Replace with getter/setter.
 
 		ImGui::PopID();

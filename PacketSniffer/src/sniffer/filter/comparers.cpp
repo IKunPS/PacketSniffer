@@ -38,7 +38,7 @@ namespace sniffer::filter::comparer
 		if (protoValue.is_integer64())
 		{
 			auto value = std::stoll(pattern);
-			return CompareObject<unsigned int>(protoValue.to_integer64(), value, compareType);
+			return CompareObject<int64_t>(protoValue.to_integer64(), value, compareType);
 		}
 
 		if (protoValue.is_unsigned32())
@@ -50,7 +50,7 @@ namespace sniffer::filter::comparer
 		if (protoValue.is_unsigned64())
 		{
 			auto value = std::stoull(pattern);
-			return CompareObject<unsigned int>(protoValue.to_unsigned64(), value, compareType);
+			return CompareObject<uint64_t>(protoValue.to_unsigned64(), value, compareType);
 		}
 
 		return false;

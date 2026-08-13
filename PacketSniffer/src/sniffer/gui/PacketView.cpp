@@ -69,7 +69,8 @@ namespace sniffer::gui
 
 	nlohmann::json const& PacketView::json_content(ShowOptions options /*= {}*/) const
 	{
-		int cache_index = options.show_unsetted | (options.show_unknown << 1);
+		int cache_index = static_cast<int>(options.show_unsetted) |
+			(static_cast<int>(options.show_unknown) << 1);
 		auto& cached_json = m_ContentJsonCache[cache_index];
 		if (cached_json.is_null())
 			content().to_view_json(cached_json, options.show_unknown, options.show_unsetted);
@@ -79,7 +80,9 @@ namespace sniffer::gui
 
 	std::string const& PacketView::str_content(ShowOptions options /*= {}*/) const
 	{
-		int cache_index = options.show_unsetted | (options.show_unknown << 1) | (is_content_beauty << 2);
+		int cache_index = static_cast<int>(options.show_unsetted) |
+			(static_cast<int>(options.show_unknown) << 1) |
+			(static_cast<int>(is_content_beauty) << 2);
 		auto& cached_str = m_ContentStringCache[cache_index];
 		if (cached_str.empty())
 			cached_str = json_content(options).dump(is_content_beauty ? 2 : -1);
@@ -99,7 +102,8 @@ namespace sniffer::gui
 
 	nlohmann::json& PacketView::json_header(ShowOptions options /*= {}*/) const
 	{
-		int cache_index = options.show_unsetted | (options.show_unknown << 1);
+		int cache_index = static_cast<int>(options.show_unsetted) |
+			(static_cast<int>(options.show_unknown) << 1);
 		auto& cached_json = m_HeaderJsonCache[cache_index];
 		if (cached_json.is_null())
 			head().to_view_json(cached_json, options.show_unknown, options.show_unsetted);
@@ -109,7 +113,9 @@ namespace sniffer::gui
 
 	std::string const& PacketView::str_header(ShowOptions options /*= {}*/) const
 	{
-		int cache_index = options.show_unsetted | (options.show_unknown << 1) | (is_header_beauty << 2);
+		int cache_index = static_cast<int>(options.show_unsetted) |
+			(static_cast<int>(options.show_unknown) << 1) |
+			(static_cast<int>(is_header_beauty) << 2);
 		auto& cached_str = m_HeaderStringCache[cache_index];
 		if (cached_str.empty())
 			cached_str = json_header(options).dump(is_header_beauty ? 2 : -1);

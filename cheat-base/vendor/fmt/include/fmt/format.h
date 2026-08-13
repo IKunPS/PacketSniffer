@@ -458,7 +458,10 @@ inline auto get_data(Container& c) -> typename Container::value_type* {
   return c.data();
 }
 
-#if defined(_SECURE_SCL) && _SECURE_SCL
+// `stdext::checked_array_iterator` was removed from the MSVC STL in VS 18
+// (MSVC 14.5x). Older fmt releases still select it through `_SECURE_SCL`,
+// so keep the legacy path only for toolsets that still provide the type.
+#if defined(_SECURE_SCL) && _SECURE_SCL && (!defined(_MSC_VER) || _MSC_VER < 1950)
 // Make a checked iterator to avoid MSVC warnings.
 template <typename T> using checked_ptr = stdext::checked_array_iterator<T*>;
 template <typename T>
